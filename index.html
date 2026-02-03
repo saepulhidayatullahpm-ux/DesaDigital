@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>DesaKita Dashboard - Variant 2</title>
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+        <script>
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#569064", // Forest Green
+                            "primary-dark": "#3e6b48",
+                            "background-light": "#F2F7F4", // Soft Mint/White
+                            "background-dark": "#0F1713", // Deep Forest Dark
+                            "surface-light": "#FFFFFF",
+                            "surface-dark": "#18241E",
+                            "text-main-light": "#1F2937",
+                            "text-main-dark": "#E2E8F0",
+                            "text-muted-light": "#6B7280",
+                            "text-muted-dark": "#9CA3AF",
+                            "accent-green": "#D1FAE5",
+                            "accent-orange": "#FEF3C7",
+                            "accent-red": "#FEE2E2",
+                        },
+                        fontFamily: {
+                            display: ["'Plus Jakarta Sans'", "sans-serif"],
+                            body: ["'Plus Jakarta Sans'", "sans-serif"],
+                        },
+                        borderRadius: {
+                            DEFAULT: "1rem", // 16px
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            body {
+                font-family: "Plus Jakarta Sans", sans-serif;
+            }
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        </style>
+    </head>
+    <body
+        class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300"
+    >
+        <div class="flex h-screen overflow-hidden">
+            <aside
+                class="w-64 bg-surface-light dark:bg-surface-dark border-r border-gray-200 dark:border-gray-800 flex flex-col h-full hidden md:flex z-20 shadow-sm transition-colors duration-300"
+            >
+                <div class="p-6 flex items-center gap-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                        <span class="material-icons-outlined text-xl">holiday_village</span>
+                    </div>
+                    <h1 class="text-xl font-bold tracking-tight">DesaKita.</h1>
+                </div>
+                <nav class="flex-1 overflow-y-auto px-4 space-y-1 hide-scrollbar">
+                    <p
+                        class="px-2 text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider mb-2 mt-4"
+                    >
+                        Main Menu
+                    </p>
+                    <a
+                        class="flex items-center gap-3 px-3 py-2.5 bg-accent-green dark:bg-primary/20 text-primary dark:text-primary rounded-lg font-medium transition-colors"
+                        href="#"
+                    >
+                        <span class="material-icons-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+                    <a
+                        class="flex items-center gap-3 px-3 py-2.5 text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium transition-colors group"
+                        href="#"
+                    >
+                        <span class="material-icons-outlined group-hover:text-primary transition-colors">home</span>
+                        Kepala Rumah
+                    </a>
+                    <div class="space-y-1 pt-2">
+                        <div
+                            class="flex items-center justify-between px-3 py-2.5 text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg cursor-pointer group"
+                        >
+                            <div class="flex items-center gap-3">
+                                <span class="material-icons-outlined group-hover:text-primary transition-colors"
+                                    >volunteer_activism</span
+                                >
+                                <span class="font-medium">Bantuan Sosial</span>
+                            </div>
+                            <span class="material-icons-outlined text-sm">expand_less</span>
+                        </div>
+                        <div class="pl-10 space-y-1">
+                            <a
+                                class="block px-3 py-2 text-sm text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors"
+                                href="#"
+                                >List Bansos</a
+                            >
+                            <a
+                                class="block px-3 py-2 text-sm text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors"
+                                href="#"
+                                >Pengajuan Bansos</a
+                            >
+                        </div>
+                    </div>
+                    <div class="space-y-1 pt-2">
+                        <div
+                            class="flex items-center justify-between px-3 py-2.5 text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg cursor-pointer group"
+                        >
+                            <div class="flex items-center gap-3">
+                                <span class="material-icons-outlined group-hover:text-primary transition-colors"
+                                    >event_note</span
+                                >
+                                <span class="font-medium">Jadwal Desa</span>
+                            </div>
+                            <span class="material-icons-outlined text-sm">expand_more</span>
+                        </div>
+                    </div>
+                    <p
+                        class="px-2 text-xs font-semibold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider mb-2 mt-8"
+                    >
+                        Profile
+                    </p>
+                    <a
+                        class="flex items-center gap-3 px-3 py-2.5 text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium transition-colors group"
+                        href="#"
+                    >
+                        <span class="material-icons-outlined group-hover:text-primary transition-colors"
+                            >account_circle</span
+                        >
+                        Profile Saya
+                    </a>
+                    <a
+                        class="flex items-center gap-3 px-3 py-2.5 text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium transition-colors group"
+                        href="#"
+                    >
+                        <span class="material-icons-outlined group-hover:text-primary transition-colors">settings</span>
+                        Pengaturan
+                    </a>
+                </nav>
+            </aside>
+            <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+                <header
+                    class="h-20 bg-background-light dark:bg-background-dark flex items-center justify-between px-8 py-4 z-10 sticky top-0"
+                >
+                    <div class="flex items-center flex-1 max-w-xl">
+                        <div class="relative w-full">
+                            <span
+                                class="material-icons-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+                                >search</span
+                            >
+                            <input
+                                class="w-full pl-12 pr-4 py-3 bg-white dark:bg-surface-dark border-none rounded-full text-sm shadow-sm focus:ring-2 focus:ring-primary dark:text-white transition-all"
+                                placeholder="Cari nama penduduk, pengajuan, events, dll"
+                                type="text"
+                            />
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button
+                            class="w-10 h-10 rounded-full bg-white dark:bg-surface-dark flex items-center justify-center text-gray-500 hover:text-primary shadow-sm transition-colors"
+                        >
+                            <span class="material-icons-outlined">notifications</span>
+                        </button>
+                        <button
+                            class="w-10 h-10 rounded-full bg-white dark:bg-surface-dark flex items-center justify-center text-gray-500 hover:text-primary shadow-sm transition-colors"
+                        >
+                            <span class="material-icons-outlined">settings</span>
+                        </button>
+                        <div class="flex items-center gap-3 pl-2">
+                            <img
+                                alt="Profile"
+                                class="w-10 h-10 rounded-full border-2 border-white shadow-sm"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvdGE7z6WGF5GLi27H_xTSmR12Z9AZ0hpkeziZDOu4DjCKlFrw-vqQY2oBqfdLfvaY-5pI6droP4QSe72Ik2h6rDKmRW9slzc_SAokmo_jNuDK0NzomGcHt1a-cXI_9iU9N1jH3VnmJEd8Fv_eDwNPTM8kkV2MHVl-Orpa7-J6JtCZV8ABqVq_IB8isCWCiiZSf2bIqvTzBaF31jTS4iZ8F1ZmGnt791gzSb5ZVz9qYZ3jQU4Yw362NPNltXoKlAm0KJrxETAdjCe4"
+                            />
+                            <div class="hidden lg:block">
+                                <p class="text-sm font-bold text-gray-800 dark:text-white">Bimore W</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Kepala Desa</p>
+                            </div>
+                            <button class="ml-2 text-red-500 hover:text-red-600 transition-colors">
+                                <span class="material-icons-outlined">logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+                <div class="flex-1 overflow-y-auto px-8 pb-8 hide-scrollbar">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Desa Statistics</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div
+                            class="lg:col-span-1 bg-gradient-to-br from-primary to-[#436850] rounded-2xl p-6 text-white flex flex-col justify-between shadow-lg relative overflow-hidden"
+                        >
+                            <div
+                                class="absolute top-0 right-0 p-32 bg-white opacity-5 rounded-full transform translate-x-10 -translate-y-10"
+                            ></div>
+                            <div>
+                                <div class="w-14 h-14 bg-orange-400 rounded-full flex items-center justify-center mb-6 shadow-md">
+                                    <span class="material-icons-outlined text-3xl">redeem</span>
+                                </div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-4 h-0.5 bg-white opacity-70"></div>
+                                    <span class="text-xs font-medium uppercase tracking-wide opacity-90">Bantuan Sosial</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-2">
+                                    Dari Desa untuk Warga <span class="text-red-400">❤</span>
+                                </h3>
+                                <p class="text-sm opacity-80 mb-6 leading-relaxed">
+                                    Wujudkan kesejahteraan desa dengan bantuan sosial yang tepat sasaran.
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-xl p-1.5 flex items-center">
+                                <input
+                                    class="flex-1 bg-transparent border-none text-gray-800 text-sm placeholder-gray-400 focus:ring-0 px-3"
+                                    placeholder="Bikin Bantuan Sosial"
+                                    type="text"
+                                />
+                                <button
+                                    class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-lg text-gray-600 hover:bg-primary hover:text-white transition-colors"
+                                >
+                                    <span class="material-icons-outlined text-lg">add</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Jumlah Penduduk</p>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                    >
+                                        <span class="material-icons-outlined text-sm">groups</span>
+                                    </div>
+                                </div>
+                                <p class="text-3xl font-bold text-gray-800 dark:text-white mb-2">243.000</p>
+                                <div class="flex items-center gap-1 text-xs text-primary font-medium">
+                                    <span class="material-icons-outlined text-sm">trending_up</span>
+                                    <span>+12% dari bulan sebelumnya</span>
+                                </div>
+                            </div>
+                            <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Pembangunan</p>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                    >
+                                        <span class="material-icons-outlined text-sm">construction</span>
+                                    </div>
+                                </div>
+                                <p class="text-3xl font-bold text-gray-800 dark:text-white mb-2">42.000</p>
+                                <div class="flex items-center gap-1 text-xs text-primary font-medium">
+                                    <span class="material-icons-outlined text-sm">trending_up</span>
+                                    <span>+12% dari bulan sebelumnya</span>
+                                </div>
+                            </div>
+                            <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Kepala Rumah</p>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                    >
+                                        <span class="material-icons-outlined text-sm">home_work</span>
+                                    </div>
+                                </div>
+                                <p class="text-3xl font-bold text-gray-800 dark:text-white mb-2">9.250</p>
+                                <div class="flex items-center gap-1 text-xs text-primary font-medium">
+                                    <span class="material-icons-outlined text-sm">trending_up</span>
+                                    <span>+12% dari bulan sebelumnya</span>
+                                </div>
+                            </div>
+                            <div class="bg-surface-light dark:bg-surface-dark p-5 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex justify-between items-start mb-4">
+                                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Events</p>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                    >
+                                        <span class="material-icons-outlined text-sm">event</span>
+                                    </div>
+                                </div>
+                                <p class="text-3xl font-bold text-gray-800 dark:text-white mb-2">12</p>
+                                <div class="flex items-center gap-1 text-xs text-primary font-medium">
+                                    <span class="material-icons-outlined text-sm">trending_up</span>
+                                    <span>+12% dari bulan sebelumnya</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-sm">
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Bantuan Sosial</p>
+                                    <h3 class="text-3xl font-bold text-gray-800 dark:text-white">192</h3>
+                                    <div class="flex items-center gap-1 text-xs text-primary font-medium mt-1">
+                                        <span class="material-icons-outlined text-sm">trending_up</span>
+                                        <span>+12% dari bulan sebelumnya</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                >
+                                    <span class="material-icons-outlined">shopping_bag</span>
+                                </div>
+                            </div>
+                            <h4 class="font-bold text-gray-800 dark:text-white mb-4">Bansos Terakhir</h4>
+                            <div class="space-y-4">
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                                >
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary shrink-0"
+                                        >
+                                            <span class="material-icons-outlined">payments</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800 dark:text-white">Rp362.500.000</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                                                <span class="material-icons-outlined text-[10px]">person</span>
+                                                Diberikan oleh Shayna Sakura
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-3 py-1 bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 text-xs font-bold rounded-full"
+                                        >MENUNGGU</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                                >
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary shrink-0"
+                                        >
+                                            <span class="material-icons-outlined">shopping_basket</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800 dark:text-white">Beras 10kg</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                                                <span class="material-icons-outlined text-[10px]">person</span>
+                                                Diberikan oleh Angga Hikari
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold rounded-full"
+                                        >DITERIMA</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                                >
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary shrink-0"
+                                        >
+                                            <span class="material-icons-outlined">payments</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800 dark:text-white">Rp52.500.000</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                                                <span class="material-icons-outlined text-[10px]">person</span>
+                                                Diberikan oleh Obito Uciha
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-3 py-1 bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400 text-xs font-bold rounded-full"
+                                        >DITOLAK</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                                >
+                                    <div class="flex items-center gap-4">
+                                        <div
+                                            class="w-12 h-12 rounded-xl bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary shrink-0"
+                                        >
+                                            <span class="material-icons-outlined">payments</span>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-gray-800 dark:text-white">Rp52.500.000</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                                                <span class="material-icons-outlined text-[10px]">person</span>
+                                                Diberikan oleh Masayoshi
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="px-3 py-1 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-xs font-bold rounded-full"
+                                        >DITERIMA</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-sm flex flex-col">
+                            <div class="flex items-center justify-between mb-6">
+                                <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <span class="material-icons-outlined text-gray-500">arrow_back</span>
+                                </button>
+                                <h4 class="font-bold text-gray-800 dark:text-white">December 2024</h4>
+                                <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <span class="material-icons-outlined text-gray-500">arrow_forward</span>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2 mb-8 text-center">
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary"
+                                    >
+                                        28
+                                    </div>
+                                    <span class="text-xs text-gray-400">Sen</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary"
+                                    >
+                                        29
+                                    </div>
+                                    <span class="text-xs text-gray-400">Sel</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary"
+                                    >
+                                        30
+                                    </div>
+                                    <span class="text-xs text-gray-400">Rab</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-white shadow-md shadow-green-200 dark:shadow-none"
+                                    >
+                                        31
+                                    </div>
+                                    <span class="text-xs font-bold text-primary">Kam</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary"
+                                    >
+                                        1
+                                    </div>
+                                    <span class="text-xs text-gray-400">Jum</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary"
+                                    >
+                                        2
+                                    </div>
+                                    <span class="text-xs text-gray-400">Sab</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-xs font-bold text-primary"
+                                    >
+                                        3
+                                    </div>
+                                    <span class="text-xs text-gray-400">Min</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mb-4">
+                                <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <span class="material-icons-outlined text-gray-500 text-sm">arrow_back</span>
+                                </button>
+                                <span class="text-sm font-semibold text-gray-500 dark:text-gray-400">Upcoming Events (2)</span>
+                                <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                    <span class="material-icons-outlined text-gray-500 text-sm">arrow_forward</span>
+                                </button>
+                            </div>
+                            <div class="flex-1 relative rounded-2xl overflow-hidden group">
+                                <img
+                                    alt="Coding Event"
+                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG0m8E09nkTukkmdZF2s-448WDQtaBFPoHpPIVpO7CDvRiKdTb5ajnN3r9fYUqUth2MjKAf6l0i-DJyBJsbMO_LZSPW_7RgdgrkVOBQ0CsHxiWQZQexJkAWC9Vp7pLoAQYnrpRD4D6ENUW1mgEDU-1IKlkmRU2Af8UIuQXrsjrfhFRPDQXpw5JSlh_q6y3YR8_Hpa2L-4HFiUuhkh1e5VQA7ws3sdy545dhvjtZuVH27Sm87YKHEzm18D1U7Tv2XWH8pjMRP4Vt7xo"
+                                />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                                    <h5 class="text-white font-bold text-lg mb-1">Belajar Coding Bersama</h5>
+                                    <div class="flex items-center text-white/80 text-sm gap-1">
+                                        <span class="material-icons-outlined text-sm">schedule</span>
+                                        <span>11:30 WIB</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 flex flex-col gap-6">
+                            <div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-sm">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Total Applicants</p>
+                                        <h3 class="text-3xl font-bold text-gray-800 dark:text-white">1.200</h3>
+                                        <div class="flex items-center gap-1 text-xs text-primary font-medium mt-1">
+                                            <span class="material-icons-outlined text-sm">trending_up</span>
+                                            <span>+12% dari bulan sebelumnya</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                    >
+                                        <span class="material-icons-outlined">description</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-bold text-gray-800 dark:text-white mb-4">Applicant Terakhir</h4>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <img
+                                                alt="Road"
+                                                class="w-12 h-12 rounded-xl object-cover"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2mOo-v76Pp9T3pVndAFeHDuHK_y24xPi2uiztEg33c_znP73g1lsKb5v4AOJjK3WtUQ6dxh8xAz2giwn-FjZOkgtduHnAPM2iR8KGE7Bn3gsZcnbSmQrEmBXrBRXfgsLkf7UwbPYnt0gf43mabWW8QptFRo-RdwGsVz7OIKXEPrNJtflZ_puWIpHTIOFd-DrhZxfH2ve8QVuK4P9MM3qanso5fykVkaI7BC5P4fZLvEGLa-U_apw-ploO59hjau6uAeWr8OVD-bIy"
+                                            />
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-0.5">
+                                                    <img
+                                                        class="w-5 h-5 rounded-full"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPWOXDc82gmafV9bV0vllPTAsSLpEnI5RpuOS8ymVpLj9PRv2zKzcWX9_zzt2AI222UdF1nMv-MnmWpg0X8Xsz6dg4_t9RVTQSlM2FQJanco_9r9bfLU9XzRBeEsUJATE8C_2jZZuHb7plpR6VV06xjhX7wiVI3YazTpU-sa4HA1gx4jY7-3qAG8xmgjXLsds6dH_vX2BNRRUCIu_jw94fMgHPGfPTWngt3g1DTjVJ7eoil91p3RqGQ_gDJOuo0URNjTrvgOzv-DfQ"
+                                                    />
+                                                    <p class="font-bold text-gray-800 dark:text-white text-sm">Masayoshi</p>
+                                                </div>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                                    Melamar pembangunan Jalanan Utama Desa
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400 text-[10px] font-bold rounded-full"
+                                            >MENUNGGU</span
+                                        >
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <img
+                                                alt="Hall"
+                                                class="w-12 h-12 rounded-xl object-cover"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYt1ltwntBuASwxJFqiGvhpSroyB8mnf6ryx3_9y2tbf41DpEMwPC1hJESUoQvv0mpJI9gL38NQvuSvORvPsl4WZd1JUFJnDP8nvwzNIM_wPJKx3D_-hPof8MLIMVGJOhy6R_6qCmWQINsSrNYdRdYMhuZt_nIO21WnJ4pB6h5P47U5fhAZitCTxVDdbu2GVpjcOQiG_nywtrzFXw7jJZJqCNmDZzUGUmD3OkwztCjPtxO7As7U3cSAK9rUwlLUQcVy-u8_2afvXvw"
+                                            />
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-0.5">
+                                                    <img
+                                                        class="w-5 h-5 rounded-full"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAdzETNC9DXE-pVj4ZPkB9LR6_OokunyXZgOjtwwXiHHZdExAwHTam-FcAnp6veFyZkTC9Pl7BejNMwVy7lNyakI6eLy4bFk3srV8bDoxIhSs5H-gZ9FrIBS4ciaihyssv4JTLfG-DqOZn9wioqn84Ty4sNJxB3VVemzt6JNNJzDDrs0VXAC1IZdumZsfccvQkzUlgtIR38rdT18OyLiINZCYmNJJ6rbJ79a6FM-f7yeBaB4TbRjjkCoLJpVMy4FhNyQbIi2NJ3NBt"
+                                                    />
+                                                    <p class="font-bold text-gray-800 dark:text-white text-sm">Surti Jasmine</p>
+                                                </div>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                                    Melamar pembangunan Balai Desa
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-green-800 text-white dark:bg-green-700 dark:text-white text-[10px] font-bold rounded-full"
+                                            >DITERIMA</span
+                                        >
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4">
+                                            <img
+                                                alt="Hospital"
+                                                class="w-12 h-12 rounded-xl object-cover"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2OucRvb1Mbcjhk6vMUwyLRr38IorVsIUCSIQEBUZ2Sz2BBtmR6sOuw5UIuNj8V3cDMtjiXqXsf82h-N8KNOiZlTvSovSzRUL-DMNt7C3dt6psYp-IJGF9TO-VB317j1wXbRPl_8iqXUW7SjmRF8EJcm3LiHNILJN-oXmGxAe93w_0U4LMSZ7UE5TCEEIGuN58m0U5HC6jnc6nSRrNhxTk7ls2e9qSx5jWdaK_0x1uZI_tm9Yqdhn8dStW_EtaFP0f5jDELWCpsgug"
+                                            />
+                                            <div>
+                                                <div class="flex items-center gap-2 mb-0.5">
+                                                    <img
+                                                        class="w-5 h-5 rounded-full"
+                                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtc16Tir2EIUhY-OOxq_j0O_mjE1ss_bWCOcjESuZ8wXMWiE1xReCDDGnFAtGFLzrZHRwXdwX9V5MP3mAJ1ye1B8WrHZ0Ds46Wg6XawXQ5EySAY7KETq1WiQIxypRrF-k6iZcon3BjWi2kKsSH9cGza8XbBIGC196T3ytBL99Vb3McR8ZPQGpYtjQ2-JqodsQcftoldUr8RtNwAy5SNPSOWPTxK4x75qVauhMzsGRdQjoDQBrObnl_Pq2v3eNMTJaKXF-S-WaIzAYM"
+                                                    />
+                                                    <p class="font-bold text-gray-800 dark:text-white text-sm">Mirna Wonongso</p>
+                                                </div>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                                    Melamar pembangunan Puskemas Desa
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="px-3 py-1 bg-red-400 text-white dark:bg-red-600/50 dark:text-red-100 text-[10px] font-bold rounded-full"
+                                            >DITOLAK</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-[#3e5f48] dark:bg-primary-dark rounded-2xl p-6 text-white flex items-center justify-between shadow-md">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1 opacity-80">
+                                        <div class="w-3 h-0.5 bg-white"></div>
+                                        <span class="text-xs uppercase font-medium">Unduh Data Desa</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold">Data Desa Terkini</h3>
+                                </div>
+                                <button
+                                    class="bg-white text-[#3e5f48] px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-gray-100 transition-colors"
+                                >
+                                    Download Laporan
+                                    <span class="material-icons-outlined text-base">download</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-1 bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-sm flex flex-col">
+                            <div class="flex justify-between items-start mb-8">
+                                <h4 class="font-medium text-gray-500 dark:text-gray-400">Statistics Penduduk</h4>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-green-50 dark:bg-primary/20 flex items-center justify-center text-primary"
+                                >
+                                    <span class="material-icons-outlined text-sm">groups</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col items-center justify-center mb-8 relative">
+                                <div
+                                    class="w-48 h-48 rounded-full relative flex items-center justify-center"
+                                    style="background: conic-gradient(#F97316 0% 15%, #84CC16 15% 25%, #4ADE80 25% 40%, #3e5f48 40% 100%);"
+                                >
+                                    <div
+                                        class="w-36 h-36 bg-surface-light dark:bg-surface-dark rounded-full flex flex-col items-center justify-center z-10 shadow-inner"
+                                    >
+                                        <span class="text-2xl font-bold text-gray-800 dark:text-white">243.000</span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">Jumlah Penduduk</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-[#3e5f48]"></div>
+                                        <span class="font-bold text-gray-700 dark:text-gray-300">Pria</span>
+                                        <span class="text-gray-400 text-xs ml-1">Rentang usia: 32-36 tahun</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 font-bold text-gray-800 dark:text-white">
+                                        114.210
+                                        <span class="material-icons-outlined text-xs text-gray-400">person</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-[#4ADE80]"></div>
+                                        <span class="font-bold text-gray-700 dark:text-gray-300">Wanita</span>
+                                        <span class="text-gray-400 text-xs ml-1">Rentang usia: 26-31 tahun</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 font-bold text-gray-800 dark:text-white">
+                                        97.200
+                                        <span class="material-icons-outlined text-xs text-gray-400">person</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-[#F97316]"></div>
+                                        <span class="font-bold text-gray-700 dark:text-gray-300">Anak-anak</span>
+                                        <span class="text-gray-400 text-xs ml-1">Rentang usia: 6-12 tahun</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 font-bold text-gray-800 dark:text-white">
+                                        24.300
+                                        <span class="material-icons-outlined text-xs text-gray-400">person</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full bg-[#FECCA6]"></div>
+                                        <span class="font-bold text-gray-700 dark:text-gray-300">Balita</span>
+                                        <span class="text-gray-400 text-xs ml-1">Rentang usia: 0-5 tahun</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 font-bold text-gray-800 dark:text-white">
+                                        7.290
+                                        <span class="material-icons-outlined text-xs text-gray-400">person</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>
